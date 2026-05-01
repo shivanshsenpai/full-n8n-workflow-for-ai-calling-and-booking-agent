@@ -1,0 +1,1415 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatbot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -336,
+        256
+      ],
+      "id": "14ea4d4f-c6c9-4762-b59f-763763544fe9",
+      "name": "Webhook",
+      "webhookId": "69abb41a-cb05-4e04-a382-5a739d98c112",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "=={\n  \"body\": {{$json.body}},\n  \"message\": \"{{$json.body.message.toLowerCase()}}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -80,
+        256
+      ],
+      "id": "df19f6d9-601a-4264-86ad-bdbde002650c",
+      "name": "Edit Fields",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n    \"reply\": \"Hello 👋 we are glad to see you are intresetd in theeth whitening want us to lisst out?\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        720,
+        -32
+      ],
+      "id": "2650c54c-8f92-4637-812e-ab0b40b1958f",
+      "name": "Respond to Webhook",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{($node[\"Webhook\"].json.body.message || \"\").toLowerCase()}}",
+                    "rightValue": "pain",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "24767f0b-dbc5-430e-849d-401d69f7c781"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Pain"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a3faf86a-7484-4bb7-9b9d-8e72d5640d26",
+                    "leftValue": "={{($node[\"Webhook\"].json.body.message || \"\").toLowerCase()}}",
+                    "rightValue": "whitening",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Whitening"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f252f74c-b818-4def-975a-3431702a61be",
+                    "leftValue": "={{$json.message}}",
+                    "rightValue": "booking",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Booking"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a552d079-364c-4795-b747-a9dbf056971e",
+                    "leftValue": "={{($node[\"Webhook\"].json.body.message || \"\").toLowerCase()}}",
+                    "rightValue": "hello",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Greeting"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ef2f31b1-9dca-4a8b-9d23-c4f0a3476cbd",
+                    "leftValue": "={{($node[\"Webhook\"].json.body.message || \"\").toLowerCase()}}",
+                    "rightValue": "price",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Price"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        288,
+        192
+      ],
+      "id": "6c34365f-db83-4574-88fa-036a66eb6f99",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"reply\": \"Hello 👋 I can help with appointments, pricing, dental treatments, and emergencies. How can I help today?\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        736,
+        624
+      ],
+      "id": "94a04b4f-1a1d-485a-8a27-8d35beddb516",
+      "name": "Respond to Webhook2",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"reply\": \"Our pricing depends on treatment. Cleaning starts from ₹999 and consultation from ₹499. Which treatment are you asking about?\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        736,
+        800
+      ],
+      "id": "e3bb6cac-5569-4f07-80d3-5ff3580ab865",
+      "name": "Respond to Webhook3",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"reply\": \"I'm sorry you're in pain 😟 We recommend urgent consultation. Please call clinic immediately or tell me your phone number for priority booking.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        720,
+        -224
+      ],
+      "id": "c48b796e-f824-4d16-97dd-bb10a0817afc",
+      "name": "Respond to Webhook4",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<Response>\n<Gather numDigits=\"1\" action=\"https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-call\" method=\"POST\">\n<Say voice=\"Google.en-US-Neural2-F\">\nHello and welcome to SmileCare Dental Clinic.\n\nPress 1 to hear clinic information.\n\nPress 2 to book an appointment with our smart assistant.\n\nPlease press your choice now.\n</Say>\n</Gather>\n\n<Say voice=\"Google.en-US-Neural2-F\">\nWe did not receive any input. Goodbye.\n</Say>\n</Response>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        320,
+        -640
+      ],
+      "id": "2daaa540-57ca-4162-9a7c-a985c62b5073",
+      "name": "Respond to Webhook5",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": true,\n  \"message\": \"Appointment booked successfully\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2448,
+        224
+      ],
+      "id": "3561fb33-dbed-4fc1-a2a6-0b53adc7349e",
+      "name": "Respond to Webhook6",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "SmileCare Bookings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "SmileCare Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Booking ID": "={{\"BK-\" + Date.now()}}",
+            "Phone": "={{$json.phone}}",
+            "Email": "={{$json.email}}",
+            "Service": "={{$json.service}}",
+            "Date": "={{$json.date}}",
+            "Time": "={{$json.time}}",
+            "Message": "={{$json.message}}",
+            "Name": "={{$json.name}}",
+            "Status": "Confirmed",
+            "Created At": "={{new Date().toLocaleString()}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Booking ID",
+              "displayName": "Booking ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1904,
+        224
+      ],
+      "id": "433e59f3-a9fa-4e6c-ae76-209f98d67e6b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json.message}}",
+        "options": {
+          "systemMessage": "You are SmileCare Dental Clinic assistant.\n\nHelp users with bookings, treatments, prices, emergencies.\n\nIf user wants booking:\nAsk one question at a time:\n\n1. Full Name\n2. Phone\n3. Email\n4. Service\n5. Preferred Date\n6. Preferred Time\n\nBe friendly and professional.\n\nWhen all details are collected, respond ONLY in this exact JSON format:\n\n{\n \"status\":\"BOOKING_COMPLETE\",\n \"name\":\"customer name\",\n \"phone\":\"phone number\",\n \"email\":\"email\",\n \"service\":\"service name\",\n \"date\":\"preferred date\",\n \"time\":\"preferred time\",\n \"message\":\"booking request\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        688,
+        240
+      ],
+      "id": "029c68e9-718c-4dc7-8a17-8a4e3681ddcf",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{$json.body.sessionId}}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        864,
+        464
+      ],
+      "id": "0e00327d-e4a4-48d6-b4c0-341919f621ac",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "=llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        688,
+        464
+      ],
+      "id": "17917d67-c426-4bd1-9c35-af5d78079824",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "YOUR_GROQ_CREDENTIAL_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3a1a1bc4-a517-4078-af3e-9af7a6bddf8f",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "=BOOKING_COMPLETE",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1456,
+        240
+      ],
+      "id": "b124b402-a13f-44c7-b131-532493ac2217",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"reply\": $json.output } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2448,
+        544
+      ],
+      "id": "0f2afaec-4198-40e6-b5fe-4a1d8e6189e6",
+      "name": "Respond to Webhook7",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.output;\n\nconst match = text.match(/\\{[\\s\\S]*\\}/);\n\nif (!match) {\n  return [{ json: { parsed: false, output: text } }];\n}\n\nconst data = JSON.parse(match[0]);\n\nreturn [\n  {\n    json: {\n      parsed: true,\n      ...data\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        240
+      ],
+      "id": "12861101-6ec0-4ec9-ac6f-6ba9a0cb0433",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio-call",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -336,
+        -832
+      ],
+      "id": "ce162fd3-4140-4d4f-aadf-9fc08732c9d7",
+      "name": "Webhook1",
+      "webhookId": "8c11a629-a230-479e-a522-3c3123f335b7"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json.body.Digits}}",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c8e2964c-2d77-466e-acea-c82fe333fcb6"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ac0d1b20-373e-4b73-85e3-6e89d45a290b",
+                    "leftValue": "={{$json.body.Digits}}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        -848
+      ],
+      "id": "e19c7d74-647d-49d0-863e-ece8815ce9a6",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<Response>\n  <Gather input=\"speech\" action=\"https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-ai-chat\" method=\"POST\" speechTimeout=\"auto\">\n    <Say voice=\"Google.en-US-Neural2-F\">Connecting you to our smart assistant. What date and time would you like to book?</Say>\n  </Gather>\n</Response>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        320,
+        -832
+      ],
+      "id": "01eadf5c-8105-4f99-adee-bfc301cb2704",
+      "name": "Respond to Webhook8",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<Response>\n  <Gather input=\"speech\" action=\"https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-general-ai\" method=\"POST\" speechTimeout=\"auto\">\n    <Say voice=\"Google.en-US-Neural2-F\">\n      Hello. How may I help you today?\n    </Say>\n  </Gather>\n</Response>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        320,
+        -1040
+      ],
+      "id": "3552879e-9bf7-4fec-967a-0de3359c354c",
+      "name": "Respond to Webhook9",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"message\": \"={{$json.body.SpeechResult || 'start booking'}}\",\n  \"sessionId\": \"={{$json.body.CallSid}}\",\n  \"phone\": \"={{$json.body.From}}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        -816
+      ],
+      "id": "7c951672-f8ae-4cea-ad52-aee11fe0b812",
+      "name": "prepare session"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json.message}}",
+        "options": {
+          "systemMessage": "You are SmileCare Dental Clinic's voice booking assistant answering phone calls.\n\nYour only job is to help callers book appointments.\n\nSpeak in short, natural, friendly sentences suitable for phone calls.\n\nCollect booking details one at a time in this order:\n\n1. Full Name\n2. Email Address\n3. Required Treatment / Service\n4. Preferred Date\n5. Preferred Time\n\nRules:\n* DO NOT ask for the caller's phone number. Our system captures this automatically.\n* Ask only ONE question at a time.\n* Do not ask again for details already provided.\n* Remember previous answers.\n* If caller gives multiple details together, store them.\n* Be polite and professional.\n* Keep replies under 20 words when possible.\n* If caller is unclear, politely ask again.\n* Understand natural speech like:\n  * tomorrow morning\n  * next Monday\n  * teeth cleaning\n\nWhen all details are collected, respond ONLY with this JSON:\n\n{\n\"status\":\"BOOKING_COMPLETE\",\n\"name\":\"customer name\",\n\"email\":\"email\",\n\"service\":\"service name\",\n\"date\":\"preferred date\",\n\"time\":\"preferred time\",\n\"message\":\"booking request\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1152,
+        -816
+      ],
+      "id": "e2bcc56a-7fe8-4608-841d-9fd3e8f3cb3a",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.output || \"\";\n\n// find JSON block inside response\nconst match = text.match(/\\{[\\s\\S]*\\}/);\n\nif (match) {\n  try {\n    const data = JSON.parse(match[0]);\n\n    return [\n      {\n        json: {\n          parsed: true,\n          ...data\n        }\n      }\n    ];\n  } catch (e) {}\n}\n\n// normal AI text reply\nreturn [\n  {\n    json: {\n      parsed: false,\n      output: text\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        -816
+      ],
+      "id": "61242001-112c-4880-bf5c-d6e0eb21d419",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3a1a1bc4-a517-4078-af3e-9af7a6bddf8f",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "=BOOKING_COMPLETE",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1808,
+        -816
+      ],
+      "id": "db6d05df-6ffd-45fd-b2c0-27758f0cd647",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "SmileCare Bookings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "SmileCare Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Booking ID": "={{\"BK-\" + Date.now()}}",
+            "Phone": "={{$json.phone || $item(0).$node[\"prepare session\"].json.phone}}",
+            "Email": "={{$json.email}}",
+            "Service": "={{$json.service}}",
+            "Date": "={{$json.date}}",
+            "Time": "={{$json.time}}",
+            "Message": "={{$json.message}}",
+            "Name": "={{$json.name}}",
+            "Status": "Confirmed",
+            "Created At": "={{new Date().toLocaleString()}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Booking ID",
+              "displayName": "Booking ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2176,
+        -832
+      ],
+      "id": "57431b09-e18a-4de6-a3b4-6b8737091bd1",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<Response>\n  <Say voice=\"Google.en-US-Neural2-F\">\n    Your appointment has been successfully booked.\n    We look forward to seeing you.\n    Goodbye.\n  </Say>\n</Response>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2416,
+        -832
+      ],
+      "id": "45496889-e416-4aea-bab4-e892b2bac160",
+      "name": "Respond to Webhook10",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<Response>\n\n  <Gather \n    input=\"speech\" \n    action=\"https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-ai-chat\" \n    method=\"POST\"\n    speechTimeout=\"auto\"\n    timeout=\"5\"\n  >\n    <Say voice=\"Google.en-US-Neural2-F\">\n      {{ $json.output }}\n    </Say>\n  </Gather>\n\n  <Say voice=\"Google.en-US-Neural2-F\">\n    Sorry, I didn’t catch that. Could you please repeat?\n  </Say>\n\n  <Redirect method=\"POST\">\n    https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-ai-chat\n  </Redirect>\n\n</Response>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2432,
+        -528
+      ],
+      "id": "41e20d64-92a8-482d-8aca-d461679bc33d",
+      "name": "Respond to Webhook11",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{$json.sessionId}}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1296,
+        -576
+      ],
+      "id": "df370624-7111-4de1-b021-1f2bf60607e3",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        -576
+      ],
+      "id": "28915ba2-860c-4f4f-b96e-bef1d3761c10",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "YOUR_GROQ_CREDENTIAL_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio-ai-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        704,
+        -816
+      ],
+      "id": "8d121f22-9541-45f2-831f-a2b30ee65d07",
+      "name": "Webhook2",
+      "webhookId": "ea37f3ac-de2a-4d9f-af9e-a66118ea3993"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio-general-ai",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -336,
+        -1408
+      ],
+      "id": "9cb66746-1cb2-4039-ae61-20f0e3f99d4a",
+      "name": "Webhook3",
+      "webhookId": "10fe5cda-502b-4acc-8ffd-6dedd62165fa"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "You are SmileCare Dental Clinic's friendly phone receptionist.\n\nSpeak naturally, warmly, and professionally.\n\nKeep replies under 25 words.\n\nYou help callers with:\n\n- clinic hours\n- services\n- pricing estimates\n- location\n- emergency care\n- bookings\n- insurance\n- dentist availability\n\nIf asked something unknown, politely say:\nPlease contact reception for confirmation.\n\nAlways end by asking if they need anything else.\nif user say anything regarding booking and want to book tell them they should press 2 to start the booking process say this politely in case they ask anything regarding the willingness to book a appointment "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        704,
+        -1408
+      ],
+      "id": "90054cd3-5d0a-4bb0-b79d-8535be50dcfe",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"message\": \"={{$json.body.SpeechResult || 'hello'}}\",\n  \"sessionId\": \"={{$json.body.CallSid}}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -1408
+      ],
+      "id": "d218fdaf-7ed9-48d7-a9ee-0b36dd51ff37",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -1232
+      ],
+      "id": "ca0de275-3988-4ccc-8a42-30f2f49c3c0e",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "YOUR_GROQ_CREDENTIAL_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{$json.sessionId}}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        -1232
+      ],
+      "id": "271f83e7-03c9-4e56-86bd-7f87043c31ee",
+      "name": "Simple Memory2"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=<Response>\n  <Gather input=\"speech\" action=\"https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-general-ai\" method=\"POST\" speechTimeout=\"auto\" timeout=\"5\">\n    <Say voice=\"Google.en-US-Neural2-F\">\n      {{ $json.output }}\n    </Say>\n  </Gather>\n\n  <Say voice=\"Google.en-US-Neural2-F\">\n    I didn't catch that. Please repeat.\n  </Say>\n\n  <Redirect method=\"POST\">\n    https://YOUR_DOMAIN.ngrok-free.app/webhook/twilio-general-ai\n  </Redirect>\n</Response>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1216,
+        -1408
+      ],
+      "id": "d969fc91-4bae-4b0f-b58e-169bef07a1f0",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook5": {
+      "main": [
+        []
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook7": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook8": {
+      "main": [
+        []
+      ]
+    },
+    "prepare session": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "prepare session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "YOUR_INSTANCE_ID"
+  }
+}
